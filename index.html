@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine Digital | Guia Definitivo do Instagram para Lojas Locais</title>
+  <meta name="description" content="Sua loja é ótima. Agora faça o bairro inteiro saber disso. Aprenda o passo a passo prático para atrair clientes da região e vender pelo Direct com o e-book da Vitrine Digital." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            vitrine: {
+              dark: '#261C47',      // Roxo Escuro / Indigo Profundo (Títulos e Rodapé)
+              purple: '#4B3686',    // Roxo da marca / Ícone da loja
+              pink: '#EB4678',      // Rosa Vibrante / Magenta (Botões CTA e destaques)
+              pinkHover: '#D43566',
+              gold: '#F7C331',      // Amarelo Ouro / Mostarda Vibrante
+              lilac: '#F7F5FB',     // Fundo claro lilás muito suave
+              border: '#E6E1F2',    // Borda suave harmônica
+            }
+          },
+          boxShadow: {
+            'soft': '0 14px 40px -10px rgba(38, 28, 71, 0.10)',
+            'card': '0 6px 24px -4px rgba(38, 28, 71, 0.06)',
+            'ebook': '20px 25px 50px -12px rgba(38, 28, 71, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #261C47;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ==========================================================================
+       EFEITO DE BRILHO INTENSO & INTERATIVO NOS BOTÕES CTA (HOVER + TOQUE MOBILE)
+       ========================================================================== */
+    .btn-vitrine-glow {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #EB4678 0%, #F45585 55%, #EB4678 100%);
+      background-size: 200% 200%;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-position 0.4s ease;
+      box-shadow:
+        0 10px 26px -4px rgba(235, 70, 120, 0.48),
+        0 0 0 0 rgba(247, 195, 49, 0);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* 1. Reflexo contínuo sutil para chamar atenção no mobile e desktop */
+    .btn-vitrine-glow .idle-sheen {
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-22deg);
+      animation: idleSheenLoop 4.2s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes idleSheenLoop {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* 2. Spotlight radial dinâmico que segue o dedo/cursor dentro do botão */
+    .btn-vitrine-glow::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle 110px at var(--x, 50%) var(--y, 50%),
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(247, 195, 49, 0.38) 40%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 3. Feixe de luz diagonal intenso disparado no toque/hover */
+    .btn-vitrine-glow::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 55%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(247, 195, 49, 0.4) 75%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Estado de Brilho Intenso (Hover, Focus ou Classe JS .is-glowing no toque) */
+    .btn-vitrine-glow:hover,
+    .btn-vitrine-glow:focus-visible,
+    .btn-vitrine-glow.is-glowing {
+      transform: translateY(-2px) scale(1.02);
+      background-position: 100% 50%;
+      border-color: rgba(247, 195, 49, 0.85);
+      box-shadow:
+        0 0 28px rgba(235, 70, 120, 0.85),
+        0 0 50px rgba(247, 195, 49, 0.5),
+        inset 0 0 16px rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-vitrine-glow:hover::before,
+    .btn-vitrine-glow.is-glowing::before {
+      opacity: 1;
+    }
+
+    .btn-vitrine-glow:hover::after,
+    .btn-vitrine-glow.is-glowing::after {
+      animation: burstShineSweep 0.65s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    .btn-vitrine-glow:active {
+      transform: translateY(0px) scale(0.985);
+      box-shadow:
+        0 0 34px rgba(235, 70, 120, 0.95),
+        0 0 60px rgba(247, 195, 49, 0.7),
+        inset 0 0 20px rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes burstShineSweep {
+      0% { left: -80%; }
+      100% { left: 145%; }
+    }
+
+    /* Onda de luz expansiva (Ripple Burst Brilhante) ao tocar/clicar */
+    .glow-ripple-burst {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(247, 195, 49, 0.65) 45%,
+        rgba(235, 70, 120, 0) 75%
+      );
+      animation: glowRippleAnim 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes glowRippleAnim {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(3.6);
+        opacity: 0;
+      }
+    }
+
+    /* Botão secundário claro com brilho suave */
+    .btn-secondary-glow {
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #261C47;
+      border: 1.5px solid #E6E1F2;
+      transition: all 0.28s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-secondary-glow:hover,
+    .btn-secondary-glow.is-glowing {
+      border-color: #EB4678;
+      color: #EB4678;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(235, 70, 120, 0.22), 0 0 20px rgba(247, 195, 49, 0.2);
+    }
+
+    /* Padrão sutil de fundo */
+    .bg-vitrine-dots {
+      background-image: radial-gradient(#D8D0EC 1.15px, transparent 1.15px);
+      background-size: 24px 24px;
+    }
+
+    /* Flutuação suave no mockup */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Acordeão FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease-out;
+    }
+    .faq-item.active .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+      color: #EB4678;
+    }
+
+    /* Borda tracejada animada e destaque do Order Bump */
+    @keyframes bumpPulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(247, 195, 49, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(235, 70, 120, 0.14); }
+    }
+    .order-bump-box {
+      animation: bumpPulseBorder 2.8s infinite ease-in-out;
+      transition: all 0.25s ease;
+    }
+    .order-bump-box.selected {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFF1F5 100%);
+      border-color: #EB4678;
+    }
+
+    /* Barra de rolagem limpa dentro do modal */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #D8D0EC;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-white text-vitrine-dark antialiased selection:bg-pink-100 selection:text-vitrine-pink">
+
+  <!-- ========================================================================
+       1. CABEÇALHO (HEADER) FIXO E LIMPO — FIEL AO WIREFRAME
+       ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-vitrine-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <!-- Logo SVG Oficial Vitrine Digital + Slogan -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <!-- Ícone Quadrado Arredondado Roxo com Toldo Listrado + Vitrine Coração e Estrela -->
+        <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 drop-shadow-sm group-hover:scale-105 transition-transform" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Vitrine Digital">
+          <rect width="80" height="80" rx="18" fill="#4B3686"/>
+          <!-- Topo Branco do Toldo -->
+          <path d="M18 15H62L66 25H14L18 15Z" fill="#FFFFFF"/>
+          <!-- Listras do Toldo (Rosa, Amarelo, Rosa, Amarelo) -->
+          <path d="M14 25H27V32C27 35.5899 24.0899 38.5 20.5 38.5C16.9101 38.5 14 35.5899 14 32V25Z" fill="#EB4678"/>
+          <path d="M27 25H40V32C40 35.5899 37.0899 38.5 33.5 38.5C29.9101 38.5 27 35.5899 27 32V25Z" fill="#F7C331"/>
+          <path d="M40 25H53V32C53 35.5899 50.0899 38.5 46.5 38.5C42.9101 38.5 40 35.5899 40 32V25Z" fill="#EB4678"/>
+          <path d="M53 25H66V32C66 35.5899 63.0899 38.5 59.5 38.5C55.9101 38.5 53 35.5899 53 32V25Z" fill="#F7C331"/>
+          <!-- Retângulo da Vitrine -->
+          <rect x="17" y="42" width="46" height="24" rx="5" fill="#5D479B" stroke="#9B87D5" stroke-width="2"/>
+          <!-- Coração Rosa na Vitrine -->
+          <path d="M35.5 60.5C35.5 60.5 26 54.4 26 48.8C26 46.1 28.1 44.2 30.6 44.2C32.4 44.2 34.1 45.2 35.5 46.9C36.9 45.2 38.6 44.2 40.4 44.2C42.9 44.2 45 46.1 45 48.8C45 54.4 35.5 60.5 35.5 60.5Z" fill="#EB4678"/>
+          <!-- Estrela Amarela Brilhante -->
+          <path d="M54 45.5L55.5 49.5L59.5 51L55.5 52.5L54 56.5L52.5 52.5L48.5 51L52.5 49.5L54 45.5Z" fill="#F7C331"/>
+        </svg>
+
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-1 leading-none">
+            <span class="font-display font-extrabold text-xl sm:text-2xl text-vitrine-dark tracking-tight">Vitrine</span>
+            <span class="font-display font-extrabold text-xs sm:text-sm tracking-widest text-vitrine-pink uppercase">DIGITAL</span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">
+            Faça o bairro conhecer a sua loja!
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Simples e Direto (Benefícios, Para Quem É, Depoimentos, Oferta) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-vitrine-dark/80">
+        <a href="#para-quem" class="hover:text-vitrine-pink transition-colors">Para Quem É</a>
+        <a href="#beneficios" class="hover:text-vitrine-pink transition-colors">Benefícios</a>
+        <a href="#depoimentos" class="hover:text-vitrine-pink transition-colors">Depoimentos</a>
+        <a href="#oferta" class="hover:text-vitrine-pink transition-colors">Oferta</a>
+      </nav>
+
+      <!-- Botão CTA Compacto Brilhante -->
+      <div class="flex items-center gap-2.5">
+        <a href="#oferta" data-open-checkout data-plan="loja-lotada" class="btn-vitrine-glow px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm inline-flex items-center gap-1.5">
+          <span class="idle-sheen"></span>
+          <span class="relative z-10">Comprar</span>
+          <i data-lucide="shopping-bag" class="w-4 h-4 relative z-10"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. SEÇÃO PRINCIPAL (HERO) EM TEMA CLARO COM MOCKUP INTERATIVO
+       ======================================================================== -->
+  <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 bg-gradient-to-b from-vitrine-lilac via-white to-white overflow-hidden">
+    <!-- Fundo decorativo sutil -->
+    <div class="absolute inset-0 bg-vitrine-dots opacity-50 pointer-events-none"></div>
+    <div class="absolute -top-20 right-0 w-96 h-96 bg-pink-100/60 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-20 w-80 h-80 bg-amber-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Coluna Esquerda: Headline, Subtítulo e Botão CTA Brilhante -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Badge Superior -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-vitrine-border shadow-sm text-vitrine-purple text-xs font-bold tracking-wide mb-6">
+            <span class="w-2 h-2 rounded-full bg-vitrine-pink animate-ping"></span>
+            <span>E-BOOK DIGITAL EM PDF • ACESSO IMEDIATO</span>
+          </div>
+
+          <!-- Headline Principal Fiel ao Wireframe -->
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-vitrine-dark tracking-tight leading-[1.13] mb-6">
+            Sua loja é ótima. Agora faça o <span class="text-vitrine-pink">bairro inteiro</span> saber disso.
+          </h1>
+
+          <!-- Subtítulo Explicativo Claro -->
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+            O passo a passo prático e acessível para donos de <strong class="text-vitrine-dark font-semibold">lojas de roupas, padarias, salões e comércios locais</strong> transformarem seguidores da região em clientes todos os dias pelo Instagram — sem precisar gastar caro com agências.
+          </p>
+
+          <!-- Botão CTA Grande e Brilhante + Microcopy -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-5">
+            <a href="#oferta" data-open-checkout data-plan="loja-lotada" class="btn-vitrine-glow w-full sm:w-auto px-8 py-4.5 py-4 rounded-2xl font-display font-extrabold text-base sm:text-lg inline-flex items-center justify-center gap-3 cursor-pointer">
+              <span class="idle-sheen"></span>
+              <span class="relative z-10">Escolher meu plano</span>
+              <i data-lucide="sparkles" class="w-5 h-5 text-vitrine-gold relative z-10"></i>
+            </a>
+
+            <a href="#beneficios" class="btn-secondary-glow w-full sm:w-auto px-6 py-4 rounded-2xl font-display font-bold text-sm inline-flex items-center justify-center gap-2">
+              <span>Ver o que vou aprender</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Microcopy exato do wireframe -->
+          <p class="text-xs sm:text-sm font-medium text-slate-500 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="file-check-2" class="w-4 h-4 text-vitrine-pink"></i>
+              E-book digital em PDF - Acesso imediato
+            </span>
+            <span class="hidden sm:inline text-slate-300">•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="smartphone" class="w-4 h-4 text-vitrine-purple"></i>
+              Leitura rápida no celular
+            </span>
+          </p>
+
+          <!-- Prova social rápida (avatares ilustrados) -->
+          <div class="mt-7 flex items-center justify-center lg:justify-start gap-3">
+            <div class="flex -space-x-3">
+              <span class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm"><svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="#FDE3EC"/><ellipse cx="50" cy="48" rx="25" ry="30" fill="#4a2c1d"/><path d="M10 100C10 74 30 66 50 66C70 66 90 74 90 100Z" fill="#EB4678"/><rect x="43" y="55" width="14" height="16" fill="#E8B796"/><ellipse cx="50" cy="44" rx="17" ry="20" fill="#E8B796"/><circle cx="43" cy="44" r="1.9" fill="#2a1a14"/><circle cx="57" cy="44" r="1.9" fill="#2a1a14"/><path d="M43 52Q50 58 57 52" stroke="#2a1a14" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M32 41C34 22 66 22 68 41C60 31 42 31 32 41Z" fill="#4a2c1d"/><circle cx="33" cy="50" r="2.4" fill="#F7C331"/><circle cx="67" cy="50" r="2.4" fill="#F7C331"/></svg></span>
+              <span class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm"><svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="#ECE7F6"/><path d="M10 100C10 74 30 66 50 66C70 66 90 74 90 100Z" fill="#4B3686"/><rect x="43" y="55" width="14" height="16" fill="#B9795A"/><ellipse cx="50" cy="44" rx="17" ry="20" fill="#B9795A"/><path d="M33 46C34 68 66 68 67 46C62 59 38 59 33 46Z" fill="#1f1a17"/><circle cx="43" cy="44" r="1.9" fill="#2a1a14"/><circle cx="57" cy="44" r="1.9" fill="#2a1a14"/><path d="M44 53Q50 57 56 53" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 40C31 21 69 21 68 40C63 30 38 30 32 40Z" fill="#1f1a17"/></svg></span>
+              <span class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm"><svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="#FFF1C9"/><circle cx="33" cy="36" r="10" fill="#2a1a14"/><circle cx="44" cy="27" r="11" fill="#2a1a14"/><circle cx="57" cy="27" r="11" fill="#2a1a14"/><circle cx="67" cy="36" r="10" fill="#2a1a14"/><circle cx="29" cy="48" r="9" fill="#2a1a14"/><circle cx="71" cy="48" r="9" fill="#2a1a14"/><circle cx="36" cy="26" r="8" fill="#2a1a14"/><circle cx="64" cy="26" r="8" fill="#2a1a14"/><path d="M10 100C10 74 30 66 50 66C70 66 90 74 90 100Z" fill="#F7C331"/><rect x="43" y="55" width="14" height="16" fill="#8D5A3E"/><ellipse cx="50" cy="44" rx="17" ry="20" fill="#8D5A3E"/><circle cx="43" cy="44" r="1.9" fill="#2a1a14"/><circle cx="57" cy="44" r="1.9" fill="#2a1a14"/><path d="M43 52Q50 58 57 52" stroke="#2a1a14" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M33 40C35 26 65 26 67 40C60 32 40 32 33 40Z" fill="#2a1a14"/><circle cx="33" cy="50" r="2.4" fill="#F7C331"/><circle cx="67" cy="50" r="2.4" fill="#F7C331"/></svg></span>
+            </div>
+            <div class="text-left">
+              <div class="flex items-center gap-0.5 text-vitrine-gold">
+                <i data-lucide="star" class="w-4 h-4 fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 fill-vitrine-gold"></i>
+              </div>
+              <p class="text-xs text-slate-500 font-medium">Feito para lojistas como Marina, Carlos e Juliana</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Mockup Visual Rico e Interativo (Celular + Capa 3D do E-book) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[380px] sm:max-w-[420px] pt-4 pb-6 px-2">
+
+            <!-- Notificação Flutuante 1: Novo Pedido no Direct -->
+            <div class="animate-float-slow absolute -top-1 left-0 sm:-left-4 z-30 bg-white rounded-2xl p-3 border border-vitrine-border shadow-soft flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-vitrine-pink text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm">
+                DM
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-vitrine-dark">Novo pedido no Direct!</p>
+                <p class="text-[11px] text-slate-500">"Oi! Vi nos stories, vocês entregam aqui no bairro?"</p>
+              </div>
+            </div>
+
+            <!-- Celular Mockup (Inspirado na ilustração da Página 4 do PDF) -->
+            <div class="relative mx-auto w-[265px] sm:w-[285px] bg-white rounded-[2.4rem] p-3 border-[5px] border-vitrine-dark shadow-soft z-10">
+              <!-- Notch superior -->
+              <div class="w-24 h-4 bg-vitrine-dark rounded-full mx-auto mb-3"></div>
+
+              <!-- Topo Perfil da Loja Local -->
+              <div class="flex items-center justify-between px-2 pb-2.5 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-vitrine-gold via-vitrine-pink to-vitrine-purple p-0.5">
+                    <div class="w-full h-full bg-white rounded-full flex items-center justify-center">
+                      <i data-lucide="store" class="w-4 h-4 text-vitrine-purple"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-bold text-vitrine-dark leading-none">@sualoja.bairro</p>
+                    <p class="text-[9px] text-emerald-600 font-semibold mt-0.5 flex items-center gap-0.5">
+                      <i data-lucide="map-pin" class="w-2.5 h-2.5"></i> Pertinho de você
+                    </p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-pink-50 text-vitrine-pink text-[9px] font-bold">Seguindo</span>
+              </div>
+
+              <!-- Grid 2x2 de Posts coloridos (fiel à ilustração do PDF) -->
+              <div class="grid grid-cols-2 gap-2.5 my-3 px-1">
+                <!-- Card Post 1: Rosa -->
+                <div class="rounded-2xl bg-vitrine-pink p-3 text-white flex flex-col justify-between h-28 shadow-sm">
+                  <span class="text-[9px] font-bold uppercase tracking-wider bg-white/20 px-1.5 py-0.5 rounded w-fit">Novidade</span>
+                  <div>
+                    <div class="h-1.5 w-14 bg-white/90 rounded-full mb-1"></div>
+                    <div class="h-1.5 w-10 bg-white/60 rounded-full"></div>
+                  </div>
+                </div>
+
+                <!-- Card Post 2: Amarelo Ouro -->
+                <div class="rounded-2xl bg-vitrine-gold p-3 text-vitrine-dark flex flex-col justify-between h-28 shadow-sm">
+                  <span class="text-[9px] font-extrabold uppercase tracking-wider bg-vitrine-dark/10 px-1.5 py-0.5 rounded w-fit">Oferta Local</span>
+                  <div>
+                    <div class="h-1.5 w-14 bg-vitrine-dark/80 rounded-full mb-1"></div>
+                    <div class="h-1.5 w-9 bg-vitrine-dark/50 rounded-full"></div>
+                  </div>
+                </div>
+
+                <!-- Card Post 3: Roxo Vitrine -->
+                <div class="rounded-2xl bg-vitrine-purple p-3 text-white flex flex-col justify-between h-28 shadow-sm">
+                  <span class="text-[9px] font-bold uppercase tracking-wider bg-white/15 px-1.5 py-0.5 rounded w-fit">Bastidores</span>
+                  <div>
+                    <div class="h-1.5 w-14 bg-white/90 rounded-full mb-1"></div>
+                    <div class="h-1.5 w-11 bg-white/60 rounded-full"></div>
+                  </div>
+                </div>
+
+                <!-- Card Post 4: Rosa -->
+                <div class="rounded-2xl bg-vitrine-pink p-3 text-white flex flex-col justify-between h-28 shadow-sm">
+                  <span class="text-[9px] font-bold uppercase tracking-wider bg-white/20 px-1.5 py-0.5 rounded w-fit">Peça no DM</span>
+                  <div>
+                    <div class="h-1.5 w-14 bg-white/90 rounded-full mb-1"></div>
+                    <div class="h-1.5 w-8 bg-white/60 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Indicadores inferiores -->
+              <div class="flex items-center justify-center gap-1.5 py-1.5">
+                <span class="w-2 h-2 rounded-full bg-vitrine-pink"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+              </div>
+            </div>
+
+            <!-- Capa 3D Flutuante do E-book PDF (Canto inferior direito) -->
+            <div class="relative sm:absolute sm:-bottom-2 sm:-right-3 mt-4 sm:mt-0 mx-auto w-52 sm:w-56 rounded-2xl bg-gradient-to-br from-vitrine-dark via-vitrine-purple to-[#362568] p-4 text-white border-2 border-white shadow-ebook z-20 transform sm:rotate-2 hover:rotate-0 transition-transform">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-vitrine-gold text-vitrine-dark font-display font-extrabold text-[9px] uppercase tracking-wider">
+                  E-BOOK PDF
+                </span>
+                <div class="flex items-center gap-1 text-vitrine-gold">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-vitrine-gold"></i>
+                  <i data-lucide="heart" class="w-3.5 h-3.5 text-vitrine-pink fill-vitrine-pink"></i>
+                </div>
+              </div>
+
+              <p class="font-display font-extrabold text-sm leading-snug text-white">
+                Guia Definitivo do Instagram para <span class="text-vitrine-gold">Lojas Locais</span>
+              </p>
+
+              <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[10px] text-purple-200">
+                <span class="font-semibold">Vitrine Digital</span>
+                <span class="px-2 py-0.5 rounded bg-vitrine-pink text-white font-bold">R$ 47,00</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. SEÇÃO DE IDENTIFICAÇÃO: DORES X DESEJOS (PERSONA CAMILA SOUZA)
+       ======================================================================== -->
+  <section id="para-quem" class="py-20 bg-white border-t border-vitrine-border scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Cabeçalho da Seção -->
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-vitrine-lilac border border-vitrine-border text-vitrine-purple text-xs font-bold uppercase tracking-wider mb-3">
+          Feito para a Realidade do Comércio Local
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-vitrine-dark tracking-tight">
+          Você se identifica com alguma dessas situações no seu comércio?
+        </h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">
+          Você atende clientes o dia inteiro, cuida do estoque e, quando finalmente pega o celular à noite para postar, bate aquela dúvida do que publicar para vender de verdade.
+        </p>
+      </div>
+
+      <!-- Comparativo Claro: Sem Estratégia vs Com o Guia Vitrine Digital -->
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
+        <!-- Coluna 1: Sem Estratégia no Instagram -->
+        <div class="rounded-3xl p-7 sm:p-8 bg-slate-50 border border-slate-200/90">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-11 h-11 rounded-2xl bg-slate-200/80 text-slate-600 flex items-center justify-center shrink-0">
+              <i data-lucide="frown" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-800">Sem Estratégia no Instagram</h3>
+              <p class="text-xs text-slate-500">Como a maioria dos lojistas tenta divulgar hoje</p>
+            </div>
+          </div>
+
+          <ul class="space-y-4 text-sm text-slate-600">
+            <li class="flex items-start gap-3">
+              <i data-lucide="x-circle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
+              <span><strong>Posta sem direção:</strong> Fica olhando o celular sem saber o que publicar e passa dias sem aparecer.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="x-circle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
+              <span><strong>Curtidas que não pagam boletos:</strong> Recebe elogios de conhecidos, mas quase nenhuma mensagem pedindo preço ou entrega.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="x-circle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
+              <span><strong>Atrai seguidores de longe:</strong> Pessoas de outras cidades curtem, mas quem mora no seu bairro nem sabe que sua loja existe.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="x-circle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
+              <span><strong>Falta de tempo e orçamento:</strong> Cursos longos demais para assistir e agências de marketing caras demais para o caixa atual.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 2: Com o Guia Vitrine Digital -->
+        <div class="rounded-3xl p-7 sm:p-8 bg-vitrine-lilac/70 border-2 border-vitrine-pink shadow-soft relative">
+          <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-vitrine-gold text-vitrine-dark text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+            Método Prático &amp; Local
+          </div>
+
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-11 h-11 rounded-2xl bg-vitrine-pink text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-vitrine-dark">Com o Guia Vitrine Digital</h3>
+              <p class="text-xs text-vitrine-pink font-bold">Aplicação simples usando apenas o seu celular</p>
+            </div>
+          </div>
+
+          <ul class="space-y-4 text-sm text-vitrine-dark/90">
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span><strong>Rotina simples de postagens:</strong> Um roteiro pronto para organizar seus posts em poucos minutos à noite pelo celular.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span><strong>Atrai clientes que moram perto:</strong> Técnicas locais para fazer os vizinhos e moradores do bairro descobrirem sua vitrine.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span><strong>Vendas pelo Direct com segurança:</strong> Respostas prontas para transformar dúvidas em encomendas e visitas na loja física.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span><strong>Linguagem fácil e preço acessível:</strong> Sem termos difíceis, direto ao ponto, por menos de R$ 1,60 por dia.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Faixa de Segmentos Atendidos (Público-Alvo do Planejamento) -->
+      <div class="rounded-3xl bg-vitrine-lilac border border-vitrine-border p-6 sm:p-8 text-center">
+        <p class="text-xs font-extrabold uppercase tracking-widest text-vitrine-purple mb-5">
+          Ideal para pequenos comércios e empreendedoras locais:
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-vitrine-border text-sm font-bold text-vitrine-dark shadow-card">
+            <i data-lucide="shirt" class="w-4 h-4 text-vitrine-pink"></i> Lojas de Roupas &amp; Calçados
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-vitrine-border text-sm font-bold text-vitrine-dark shadow-card">
+            <i data-lucide="croissant" class="w-4 h-4 text-vitrine-gold"></i> Padarias &amp; Confeitarias
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-vitrine-border text-sm font-bold text-vitrine-dark shadow-card">
+            <i data-lucide="scissors" class="w-4 h-4 text-vitrine-purple"></i> Salões de Beleza &amp; Estética
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-vitrine-border text-sm font-bold text-vitrine-dark shadow-card">
+            <i data-lucide="pen-tool" class="w-4 h-4 text-vitrine-pink"></i> Papelarias &amp; Presentes
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-vitrine-border text-sm font-bold text-vitrine-dark shadow-card">
+            <i data-lucide="store" class="w-4 h-4 text-vitrine-purple"></i> Comércios de Bairro em Geral
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. SEÇÃO DE BENEFÍCIOS ("O QUE VOCÊ VAI APRENDER" — 3 BLOCOS DO WIREFRAME + CHECKLIST)
+       ======================================================================== -->
+  <section id="beneficios" class="py-20 bg-vitrine-lilac border-y border-vitrine-border scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Título da Seção (Exato do Wireframe) -->
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-vitrine-border text-vitrine-pink text-xs font-bold uppercase tracking-wider mb-3">
+          Conteúdo Direto ao Ponto
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-vitrine-dark tracking-tight">
+          O que você vai aprender
+        </h2>
+        <p class="text-slate-600 mt-3 text-base sm:text-lg">
+          Três pilares práticos organizados em capítulos rápidos para você ler hoje e aplicar ainda esta semana no Instagram da sua loja.
+        </p>
+      </div>
+
+      <!-- Os 3 Blocos Principais do Wireframe -->
+      <div class="grid md:grid-cols-3 gap-7 mb-14">
+        <!-- Bloco 1: Conteúdo que atrai -->
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-vitrine-border shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-pink-50 border border-pink-100 text-vitrine-pink flex items-center justify-center mb-6">
+            <i data-lucide="camera" class="w-7 h-7"></i>
+          </div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-vitrine-pink">Pilar 01</span>
+          <h3 class="font-display text-xl font-extrabold text-vitrine-dark mt-1 mb-3">
+            Conteúdo que atrai
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Descubra exatamente o que postar todos os dias sem travar na frente da câmera. Ideias prontas de fotos, Reels simples e bastidores para mostrar seus produtos e despertar desejo imediato nos moradores do bairro.
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-vitrine-dark/80 pt-4 border-t border-slate-100">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-vitrine-pink"></i> Como fotografar produtos com luz natural
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-vitrine-pink"></i> Legendas que convidam para a compra
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bloco 2: Vendas pelo Direct -->
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-vitrine-border shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center mb-6">
+            <i data-lucide="message-circle-heart" class="w-7 h-7"></i>
+          </div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Pilar 02</span>
+          <h3 class="font-display text-xl font-extrabold text-vitrine-dark mt-1 mb-3">
+            Vendas pelo Direct
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Pare de responder "quanto custa?" e ficar no vácuo. Tenha roteiros simples de atendimento e fechamento para transformar mensagens e comentários em vendas reais no balcão ou no delivery.
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-vitrine-dark/80 pt-4 border-t border-slate-100">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Scripts prontos de abordagem rápida
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Como recuperar clientes que sumiram
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bloco 3: Clientes da região -->
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-vitrine-border shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-purple-50 border border-purple-100 text-vitrine-purple flex items-center justify-center mb-6">
+            <i data-lucide="map-pinned" class="w-7 h-7"></i>
+          </div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-vitrine-purple">Pilar 03</span>
+          <h3 class="font-display text-xl font-extrabold text-vitrine-dark mt-1 mb-3">
+            Clientes da região
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Aprenda a usar tags de localização, hashtags do bairro, destaques estratégicos e bio otimizada para ser encontrado por quem mora e compra perto da sua loja todos os dias.
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-vitrine-dark/80 pt-4 border-t border-slate-100">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-vitrine-purple"></i> Bio magnética com endereço e WhatsApp
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-vitrine-purple"></i> Parcerias simples com comércios vizinhos
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Checklist Detalhado do que vem dentro do PDF -->
+      <div class="bg-white rounded-3xl p-7 sm:p-10 border border-vitrine-border shadow-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-vitrine-purple">Material Completo em PDF</span>
+            <h3 class="font-display text-2xl font-extrabold text-vitrine-dark mt-1">
+              Tudo o que você recebe ao baixar o guia hoje:
+            </h3>
+          </div>
+          <a href="#oferta" class="btn-vitrine-glow px-6 py-3.5 rounded-xl font-display font-bold text-sm inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+            <span class="idle-sheen"></span>
+            <span class="relative z-10">Ver planos disponíveis</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 relative z-10"></i>
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-4 rounded-2xl bg-vitrine-lilac/60 border border-vitrine-border">
+            <div class="w-9 h-9 rounded-xl bg-vitrine-pink/15 text-vitrine-pink flex items-center justify-center mb-3">
+              <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-sm text-vitrine-dark mb-1">Calendário de 30 Dias</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              30 ideias prontas de posts e stories para você nunca mais ficar sem saber o que publicar.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-vitrine-lilac/60 border border-vitrine-border">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-3">
+              <i data-lucide="messages-square" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-sm text-vitrine-dark mb-1">Scripts de Direct</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Modelos de mensagens para copiar, colar e fechar vendas com simpatia e agilidade.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-vitrine-lilac/60 border border-vitrine-border">
+            <div class="w-9 h-9 rounded-xl bg-vitrine-purple/15 text-vitrine-purple flex items-center justify-center mb-3">
+              <i data-lucide="list-checks" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-sm text-vitrine-dark mb-1">Checklist Perfil Vitrine</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Passo a passo para deixar sua foto, bio, destaques e link prontos para converter visitantes.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-vitrine-lilac/60 border border-vitrine-border">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mb-3">
+              <i data-lucide="smartphone-charging" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-sm text-vitrine-dark mb-1">Guia de Stories que Vendem</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Sequências simples de 3 a 4 stories para gerar engajamento e pedidos no mesmo dia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. PROVA SOCIAL — DEPOIMENTOS (FICTÍCIOS, PARA FINS ACADÊMICOS)
+       ======================================================================== -->
+  <section id="depoimentos" class="py-20 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-vitrine-pink text-xs font-bold uppercase tracking-wider mb-3">
+          <i data-lucide="heart" class="w-3.5 h-3.5 fill-vitrine-pink"></i> Prova Social
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-vitrine-dark tracking-tight">Quem aplicou, aprovou</h2>
+        <p class="text-slate-600 mt-3 text-base sm:text-lg">Comerciantes de bairro que organizaram o Instagram da loja e passaram a ser encontrados por quem mora perto.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <article class="bg-white rounded-3xl p-7 border border-vitrine-border shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
+          <div class="flex items-start justify-between mb-5">
+            <div class="w-[72px] h-[72px] rounded-full p-1 bg-gradient-to-tr from-vitrine-pink to-vitrine-gold">
+              <div class="w-full h-full rounded-full overflow-hidden bg-white">
+                <!-- Para usar foto real: troque este SVG por <img src="img/arquivo.jpg" alt="Marina Duarte" class="w-full h-full object-cover"> -->
+                <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="#FDE3EC"/><ellipse cx="50" cy="48" rx="25" ry="30" fill="#4a2c1d"/><path d="M10 100C10 74 30 66 50 66C70 66 90 74 90 100Z" fill="#EB4678"/><rect x="43" y="55" width="14" height="16" fill="#E8B796"/><ellipse cx="50" cy="44" rx="17" ry="20" fill="#E8B796"/><circle cx="43" cy="44" r="1.9" fill="#2a1a14"/><circle cx="57" cy="44" r="1.9" fill="#2a1a14"/><path d="M43 52Q50 58 57 52" stroke="#2a1a14" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M32 41C34 22 66 22 68 41C60 31 42 31 32 41Z" fill="#4a2c1d"/><circle cx="33" cy="50" r="2.4" fill="#F7C331"/><circle cx="67" cy="50" r="2.4" fill="#F7C331"/></svg>
+              </div>
+            </div>
+            <i data-lucide="quote" class="w-9 h-9 text-vitrine-pink/25 fill-vitrine-pink/10"></i>
+          </div>
+          <div class="flex items-center gap-0.5 mb-3">
+            <i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i>
+          </div>
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed italic flex-1">“Eu postava sem saber o que dizer. Com o roteiro do guia, passei a mostrar as peças do jeito certo e as mensagens no Direct aumentaram.”</p>
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="font-display font-extrabold text-vitrine-dark">Marina Duarte</p>
+            <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5"><i data-lucide="store" class="w-3.5 h-3.5 text-vitrine-purple"></i>Loja de roupas femininas</p>
+            <span class="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-full bg-vitrine-lilac border border-vitrine-border text-[11px] font-bold text-vitrine-purple"><i data-lucide="message-circle-heart" class="w-3.5 h-3.5 text-vitrine-pink"></i>Mais mensagens no Direct</span>
+          </div>
+        </article>
+        <article class="bg-white rounded-3xl p-7 border border-vitrine-border shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
+          <div class="flex items-start justify-between mb-5">
+            <div class="w-[72px] h-[72px] rounded-full p-1 bg-gradient-to-tr from-vitrine-purple to-vitrine-pink">
+              <div class="w-full h-full rounded-full overflow-hidden bg-white">
+                <!-- Para usar foto real: troque este SVG por <img src="img/arquivo.jpg" alt="Carlos Menezes" class="w-full h-full object-cover"> -->
+                <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="#ECE7F6"/><path d="M10 100C10 74 30 66 50 66C70 66 90 74 90 100Z" fill="#4B3686"/><rect x="43" y="55" width="14" height="16" fill="#B9795A"/><ellipse cx="50" cy="44" rx="17" ry="20" fill="#B9795A"/><path d="M33 46C34 68 66 68 67 46C62 59 38 59 33 46Z" fill="#1f1a17"/><circle cx="43" cy="44" r="1.9" fill="#2a1a14"/><circle cx="57" cy="44" r="1.9" fill="#2a1a14"/><path d="M44 53Q50 57 56 53" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 40C31 21 69 21 68 40C63 30 38 30 32 40Z" fill="#1f1a17"/></svg>
+              </div>
+            </div>
+            <i data-lucide="quote" class="w-9 h-9 text-vitrine-pink/25 fill-vitrine-pink/10"></i>
+          </div>
+          <div class="flex items-center gap-0.5 mb-3">
+            <i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i>
+          </div>
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed italic flex-1">“Linguagem simples e exemplos reais. Apliquei o calendário no mesmo dia e os vizinhos começaram a aparecer no balcão.”</p>
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="font-display font-extrabold text-vitrine-dark">Carlos Menezes</p>
+            <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5"><i data-lucide="store" class="w-3.5 h-3.5 text-vitrine-purple"></i>Padaria artesanal</p>
+            <span class="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-full bg-vitrine-lilac border border-vitrine-border text-[11px] font-bold text-vitrine-purple"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-vitrine-pink"></i>Vizinhos na porta da loja</span>
+          </div>
+        </article>
+        <article class="bg-white rounded-3xl p-7 border border-vitrine-border shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
+          <div class="flex items-start justify-between mb-5">
+            <div class="w-[72px] h-[72px] rounded-full p-1 bg-gradient-to-tr from-vitrine-gold to-vitrine-pink">
+              <div class="w-full h-full rounded-full overflow-hidden bg-white">
+                <!-- Para usar foto real: troque este SVG por <img src="img/arquivo.jpg" alt="Juliana Prado" class="w-full h-full object-cover"> -->
+                <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="#FFF1C9"/><circle cx="33" cy="36" r="10" fill="#2a1a14"/><circle cx="44" cy="27" r="11" fill="#2a1a14"/><circle cx="57" cy="27" r="11" fill="#2a1a14"/><circle cx="67" cy="36" r="10" fill="#2a1a14"/><circle cx="29" cy="48" r="9" fill="#2a1a14"/><circle cx="71" cy="48" r="9" fill="#2a1a14"/><circle cx="36" cy="26" r="8" fill="#2a1a14"/><circle cx="64" cy="26" r="8" fill="#2a1a14"/><path d="M10 100C10 74 30 66 50 66C70 66 90 74 90 100Z" fill="#F7C331"/><rect x="43" y="55" width="14" height="16" fill="#8D5A3E"/><ellipse cx="50" cy="44" rx="17" ry="20" fill="#8D5A3E"/><circle cx="43" cy="44" r="1.9" fill="#2a1a14"/><circle cx="57" cy="44" r="1.9" fill="#2a1a14"/><path d="M43 52Q50 58 57 52" stroke="#2a1a14" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M33 40C35 26 65 26 67 40C60 32 40 32 33 40Z" fill="#2a1a14"/><circle cx="33" cy="50" r="2.4" fill="#F7C331"/><circle cx="67" cy="50" r="2.4" fill="#F7C331"/></svg>
+              </div>
+            </div>
+            <i data-lucide="quote" class="w-9 h-9 text-vitrine-pink/25 fill-vitrine-pink/10"></i>
+          </div>
+          <div class="flex items-center gap-0.5 mb-3">
+            <i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i><i data-lucide="star" class="w-4 h-4 text-vitrine-gold fill-vitrine-gold"></i>
+          </div>
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed italic flex-1">“Parei de postar no escuro. Os scripts de Direct me ajudaram a responder rápido e fechar encomendas sem enrolar.”</p>
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="font-display font-extrabold text-vitrine-dark">Juliana Prado</p>
+            <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5"><i data-lucide="store" class="w-3.5 h-3.5 text-vitrine-purple"></i>Papelaria e presentes</p>
+            <span class="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-full bg-vitrine-lilac border border-vitrine-border text-[11px] font-bold text-vitrine-purple"><i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-vitrine-pink"></i>Encomendas pelo Direct</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center gap-4 text-center">
+        <a href="#oferta" data-open-checkout data-plan="loja-lotada" class="btn-vitrine-glow px-7 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base inline-flex items-center gap-2.5 cursor-pointer">
+          <span class="idle-sheen"></span>
+          <span class="relative z-10">Quero começar agora</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 relative z-10"></i>
+        </a>
+        <p class="text-[11px] text-slate-400 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i>Depoimentos e personagens fictícios, criados para fins acadêmicos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. SEÇÃO DE OFERTA COM 2 PLANOS (ESSENCIAL R$ 47 vs LOJA LOTADA R$ 117)
+       ======================================================================== -->
+  <section id="oferta" class="py-20 bg-vitrine-lilac border-y border-vitrine-border scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Cabeçalho da Seção de Planos -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-vitrine-pink text-xs font-extrabold uppercase tracking-wider mb-3">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i> Escolha a Melhor Opção Para Sua Loja
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-vitrine-dark tracking-tight">
+          Comece hoje mesmo
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2.5">
+          Garanta apenas o guia digital em PDF ou aproveite o <strong class="text-vitrine-dark">Combo Loja Lotada</strong> com dois treinamentos práticos extras para acelerar suas vendas no bairro.
+        </p>
+      </div>
+
+      <!-- Grid Comparativo de 2 Planos Lado a Lado -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- PLANO 1: ESSENCIAL (R$ 47,00) -->
+        <div class="lg:col-span-5 bg-white rounded-[2rem] p-7 sm:p-9 border border-vitrine-border shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-vitrine-lilac border border-vitrine-border text-vitrine-purple text-xs font-extrabold uppercase tracking-wider">
+                Plano Essencial
+              </span>
+              <span class="text-xs font-semibold text-slate-400">Acesso Básico</span>
+            </div>
+
+            <h3 class="font-display text-2xl font-extrabold text-vitrine-dark">
+              Guia Definitivo em PDF
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+              Ideal para quem deseja dar o primeiro passo organizando o perfil e os posts da loja pelo celular.
+            </p>
+
+            <!-- Bloco de Preço Essencial -->
+            <div class="my-6 p-5 rounded-2xl bg-vitrine-lilac/75 border border-vitrine-border text-center">
+              <span class="text-xs text-slate-400 line-through block">De R$ 97,00 por</span>
+              <div class="my-1">
+                <span class="font-display text-4xl font-extrabold text-vitrine-dark tracking-tight">R$ 47,00</span>
+              </div>
+              <p class="text-xs text-slate-600 font-medium">
+                à vista no Pix ou <strong>5x de R$ 10,11</strong>
+              </p>
+            </div>
+
+            <!-- Lista de Itens do Plano Essencial -->
+            <ul class="space-y-3.5 text-sm text-vitrine-dark/90 mb-8">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>E-book Completo em PDF:</strong> Guia Definitivo do Instagram para Lojas Locais</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>Calendário de 30 Dias:</strong> Ideias prontas de posts e stories</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>Checklist Perfil Vitrine:</strong> Bio, foto e destaques locais</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>Acesso imediato e vitalício + Garantia de 7 dias</span>
+              </li>
+              <li class="flex items-start gap-3 text-slate-400">
+                <i data-lucide="x-circle" class="w-5 h-5 text-slate-300 shrink-0 mt-0.5"></i>
+                <span class="line-through">Masterclass em Vídeo: Reels que Vendem no Bairro</span>
+              </li>
+              <li class="flex items-start gap-3 text-slate-400">
+                <i data-lucide="x-circle" class="w-5 h-5 text-slate-300 shrink-0 mt-0.5"></i>
+                <span class="line-through">Kit Google Meu Negócio + Scripts de WhatsApp Fechador</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <button type="button" data-open-checkout data-plan="essencial" class="btn-vitrine-glow w-full py-4 px-5 rounded-2xl font-display font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer">
+              <span class="idle-sheen"></span>
+              <span class="relative z-10">Garantir Plano Essencial</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 relative z-10"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- PLANO 2: LOJA LOTADA / COMBO COMPLETO (TICKET MAIOR — R$ 117,00) -->
+        <div class="lg:col-span-7 bg-white rounded-[2rem] p-7 sm:p-9 border-2 border-vitrine-pink shadow-soft relative overflow-hidden flex flex-col justify-between">
+          <!-- Faixa superior tricolor Vitrine Digital -->
+          <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-vitrine-purple via-vitrine-pink to-vitrine-gold"></div>
+
+          <div>
+            <!-- Badges de Destaque -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-vitrine-gold text-vitrine-dark font-display font-extrabold text-xs uppercase tracking-wider shadow-sm">
+                <i data-lucide="crown" class="w-3.5 h-3.5 text-vitrine-pink"></i> MAIS ESCOLHIDO • ECONOMIZE R$ 94
+              </span>
+              <span class="px-3 py-1 rounded-full bg-pink-50 border border-pink-200 text-vitrine-pink text-xs font-extrabold uppercase">
+                Combo Completo
+              </span>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-vitrine-dark">
+              Plano Loja Lotada <span class="text-vitrine-pink text-lg sm:text-xl font-bold block sm:inline">(3 Produtos Completos)</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              O pacote definitivo para dominar o Instagram, aparecer no topo das buscas do Google no seu bairro e fechar pedidos todos os dias pelo WhatsApp e Direct.
+            </p>
+
+            <!-- Bloco de Preço Combo Loja Lotada -->
+            <div class="my-6 p-5 rounded-2xl bg-gradient-to-br from-vitrine-lilac via-pink-50/60 to-amber-50/60 border border-vitrine-pink/35 text-center">
+              <p class="text-xs font-semibold text-slate-500">
+                Valor somado dos 3 produtos: <span class="line-through text-slate-400">R$ 211,00</span>
+              </p>
+              <div class="my-1 flex items-baseline justify-center gap-2">
+                <span class="text-sm font-bold text-vitrine-dark">12x de</span>
+                <span class="font-display text-4xl sm:text-5xl font-extrabold text-vitrine-pink tracking-tight">R$ 11,90</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-vitrine-dark mt-1">
+                ou <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">R$ 117,00 à vista</span> no Pix com liberação imediata
+              </p>
+            </div>
+
+            <!-- Lista de Itens + 2 Novos Produtos Destacados -->
+            <div class="space-y-3.5 mb-8">
+              <!-- Item Base -->
+              <div class="flex items-start gap-3 p-3 rounded-2xl bg-vitrine-lilac/50 border border-vitrine-border">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <div class="text-sm text-vitrine-dark">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <strong>1. E-book Guia Definitivo do Instagram para Lojas Locais</strong>
+                    <span class="text-[11px] font-bold text-slate-400 line-through">R$ 47,00</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-0.5">Material completo em PDF + Calendário de 30 dias + Checklist de perfil.</p>
+                </div>
+              </div>
+
+              <!-- NOVO PRODUTO 1 -->
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-pink-50/70 border border-pink-200/90">
+                <div class="w-7 h-7 rounded-xl bg-vitrine-pink text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <div class="text-sm text-vitrine-dark flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="inline-flex items-center gap-1.5 font-extrabold text-vitrine-dark">
+                      2. Masterclass: "Reels que Vendem no Bairro"
+                      <span class="px-2 py-0.5 rounded bg-vitrine-pink text-white text-[9px] uppercase tracking-wider">NOVO</span>
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-400 line-through">R$ 77,00</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Aulas práticas gravadas pelo celular mostrando roteiros prontos, ganchos locais e como gravar seus produtos em 10 minutos (mesmo sem querer aparecer).
+                  </p>
+                </div>
+              </div>
+
+              <!-- NOVO PRODUTO 2 -->
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-amber-50/75 border border-amber-200/90">
+                <div class="w-7 h-7 rounded-xl bg-vitrine-gold text-vitrine-dark flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div class="text-sm text-vitrine-dark flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="inline-flex items-center gap-1.5 font-extrabold text-vitrine-dark">
+                      3. Kit Google Meu Negócio + Scripts de WhatsApp Fechador
+                      <span class="px-2 py-0.5 rounded bg-vitrine-purple text-white text-[9px] uppercase tracking-wider">NOVO</span>
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-400 line-through">R$ 87,00</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Passo a passo para colocar sua loja no topo do mapa do bairro + 25 mensagens prontas para transformar curiosos do Direct e WhatsApp em clientes na porta da loja.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <!-- Botão Principal Brilhante do Plano Loja Lotada -->
+            <button type="button" data-open-checkout data-plan="loja-lotada" class="btn-vitrine-glow w-full py-4.5 py-4 px-6 rounded-2xl font-display font-extrabold text-base sm:text-lg inline-flex items-center justify-center gap-2.5 cursor-pointer">
+              <span class="idle-sheen"></span>
+              <span class="relative z-10">Quero o Plano Loja Lotada — R$ 117,00</span>
+              <i data-lucide="sparkles" class="w-5 h-5 text-vitrine-gold relative z-10"></i>
+            </button>
+
+            <p class="text-[11px] text-slate-500 mt-3 flex items-center justify-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-600"></i>
+              Acesso imediato aos 3 produtos • Garantia incondicional de 7 dias
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de Selos de Garantia e Segurança abaixo dos Planos -->
+      <div class="grid sm:grid-cols-3 gap-4 mt-10 bg-white rounded-2xl p-5 border border-vitrine-border shadow-card text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs">
+            <p class="font-bold text-vitrine-dark">Garantia Total de 7 Dias</p>
+            <p class="text-slate-500">Risco zero: reembolso integral garantido</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 text-vitrine-pink flex items-center justify-center shrink-0">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs">
+            <p class="font-bold text-vitrine-dark">Liberação Imediata</p>
+            <p class="text-slate-500">Acesso enviado por e-mail e WhatsApp</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-vitrine-purple flex items-center justify-center shrink-0">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs">
+            <p class="font-bold text-vitrine-dark">100% Aplicável pelo Celular</p>
+            <p class="text-slate-500">Feito para a rotina do comerciante local</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. DÚVIDAS FREQUENTES (FAQ ACCORDION INTERATIVO)
+       ======================================================================== -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-vitrine-lilac border border-vitrine-border text-vitrine-purple text-xs font-bold uppercase tracking-wider mb-3">
+          Perguntas Frequentes
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-vitrine-dark tracking-tight">
+          Ficou com alguma dúvida?
+        </h2>
+      </div>
+
+      <div class="space-y-4" id="faqList">
+        <!-- FAQ 1 -->
+        <div class="faq-item active rounded-2xl border border-vitrine-border bg-vitrine-lilac/50 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-display font-bold text-base text-vitrine-dark">
+              Preciso ter muitos seguidores para começar a vender?
+            </span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-vitrine-purple transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              De jeito nenhum! Para uma loja local, 300 seguidores que moram no seu bairro valem muito mais do que 10 mil seguidores de outros estados. O guia ensina justamente como atrair e vender para as pessoas certas da sua região, mesmo começando com um perfil pequeno.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item rounded-2xl border border-vitrine-border bg-vitrine-lilac/50 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-display font-bold text-base text-vitrine-dark">
+              Funciona para qualquer tipo de loja ou comércio local?
+            </span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-vitrine-purple transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Sim! Os exemplos e roteiros foram criados pensando na rotina de lojas de roupas, padarias, confeitarias, salões de beleza, papelarias, pet shops, barbearias e empreendedoras autônomas que atendem clientes na cidade ou no bairro.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item rounded-2xl border border-vitrine-border bg-vitrine-lilac/50 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-display font-bold text-base text-vitrine-dark">
+              Consigo aplicar tudo usando apenas o meu celular?
+            </span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-vitrine-purple transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Com certeza. Sabemos que a maioria dos lojistas cuida do Instagram pelo celular nos intervalos do atendimento ou à noite. Todo o guia foi pensado para ser lido e aplicado diretamente pelo smartphone, sem precisar de programas complexos.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item rounded-2xl border border-vitrine-border bg-vitrine-lilac/50 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-display font-bold text-base text-vitrine-dark">
+              Como recebo o e-book após confirmar a compra?
+            </span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-vitrine-purple transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Assim que o pedido é confirmado, você recebe o link de acesso imediato no seu e-mail e WhatsApp para baixar o arquivo em PDF e começar a leitura na hora.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. RODAPÉ (FOOTER) FIEL AO WIREFRAME (#261C47)
+       ======================================================================== -->
+  <footer class="bg-vitrine-dark text-white py-12 border-t border-vitrine-purple/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+      <!-- Logo Vitrine Digital em Versão Clara sobre Roxo Escuro -->
+      <div class="flex items-center gap-3 mb-3">
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="80" height="80" rx="18" fill="#4B3686"/>
+          <path d="M18 15H62L66 25H14L18 15Z" fill="#FFFFFF"/>
+          <path d="M14 25H27V32C27 35.5899 24.0899 38.5 20.5 38.5C16.9101 38.5 14 35.5899 14 32V25Z" fill="#EB4678"/>
+          <path d="M27 25H40V32C40 35.5899 37.0899 38.5 33.5 38.5C29.9101 38.5 27 35.5899 27 32V25Z" fill="#F7C331"/>
+          <path d="M40 25H53V32C53 35.5899 50.0899 38.5 46.5 38.5C42.9101 38.5 40 35.5899 40 32V25Z" fill="#EB4678"/>
+          <path d="M53 25H66V32C66 35.5899 63.0899 38.5 59.5 38.5C55.9101 38.5 53 35.5899 53 32V25Z" fill="#F7C331"/>
+          <rect x="17" y="42" width="46" height="24" rx="5" fill="#5D479B" stroke="#9B87D5" stroke-width="2"/>
+          <path d="M35.5 60.5C35.5 60.5 26 54.4 26 48.8C26 46.1 28.1 44.2 30.6 44.2C32.4 44.2 34.1 45.2 35.5 46.9C36.9 45.2 38.6 44.2 40.4 44.2C42.9 44.2 45 46.1 45 48.8C45 54.4 35.5 60.5 35.5 60.5Z" fill="#EB4678"/>
+          <path d="M54 45.5L55.5 49.5L59.5 51L55.5 52.5L54 56.5L52.5 52.5L48.5 51L52.5 49.5L54 45.5Z" fill="#F7C331"/>
+        </svg>
+        <div class="text-left">
+          <div class="flex items-baseline gap-1 leading-none">
+            <span class="font-display font-extrabold text-xl text-white">Vitrine</span>
+            <span class="font-display font-extrabold text-xs tracking-widest text-vitrine-gold uppercase">DIGITAL</span>
+          </div>
+          <p class="text-xs text-purple-200 mt-0.5">Faça o bairro conhecer a sua loja!</p>
+        </div>
+      </div>
+
+      <!-- Links de Contato Fiel ao Wireframe -->
+      <div class="flex flex-wrap items-center justify-center gap-3 text-sm text-purple-100 my-4">
+        <a href="mailto:contato@vitrinedigital.com" class="hover:text-vitrine-gold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-4 h-4 text-vitrine-pink"></i>
+          contato@vitrinedigital.com
+        </a>
+        <span class="text-purple-400">|</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-vitrine-gold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="instagram" class="w-4 h-4 text-vitrine-gold"></i>
+          @vitrinedigital
+        </a>
+      </div>
+
+      <p class="text-xs text-purple-300/80 mt-2">
+        © 2026 Vitrine Digital - Projeto acadêmico | Técnico em Marketing - Web Design
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL DE CHECKOUT: ESCOLHA DO PLANO → PAGAMENTO NA CAKTO
+       ======================================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4 bg-vitrine-dark/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading">
+    <div class="bg-white w-full max-w-md max-h-[92vh] overflow-y-auto modal-scroll rounded-3xl border border-vitrine-border shadow-2xl relative">
+
+      <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md px-5 sm:px-7 py-4 border-b border-vitrine-border flex items-center justify-between gap-3">
+        <h3 id="checkoutHeading" class="font-display font-extrabold text-lg text-vitrine-dark flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-vitrine-pink"></i> Finalizar compra
+        </h3>
+        <button type="button" id="closeCheckoutModal" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 cursor-pointer" aria-label="Fechar janela">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-vitrine-purple mb-2">Escolha seu plano:</span>
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <button type="button" id="selectPlanEssencialBtn" class="p-3 rounded-2xl border text-left transition-all cursor-pointer">
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Plano Essencial</span>
+            <span class="font-display font-extrabold text-sm text-vitrine-dark block mt-0.5">R$ 47,00</span>
+            <span class="text-[10px] text-slate-500 block">Somente E-book PDF</span>
+          </button>
+          <button type="button" id="selectPlanLojaLotadaBtn" class="p-3 rounded-2xl border text-left transition-all cursor-pointer">
+            <span class="inline-block px-1.5 py-0.5 rounded bg-vitrine-gold text-vitrine-dark font-extrabold text-[9px] uppercase mb-0.5">Combo 3 em 1</span>
+            <span class="font-display font-extrabold text-sm text-vitrine-pink block">R$ 117,00</span>
+            <span class="text-[10px] text-vitrine-dark/80 block">E-book + Reels + Google</span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-vitrine-lilac/85 border border-vitrine-border p-3.5 mb-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-vitrine-dark to-vitrine-purple flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="package-check" class="w-5 h-5 text-vitrine-gold"></i>
+            </div>
+            <div>
+              <span id="checkoutPlanBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-vitrine-pink block"></span>
+              <p id="checkoutPlanTitle" class="font-display font-bold text-sm text-vitrine-dark leading-snug"></p>
+            </div>
+          </div>
+          <span id="checkoutPlanPrice" class="font-display font-extrabold text-lg text-vitrine-dark shrink-0"></span>
+        </div>
+
+        <a id="checkoutPayLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-vitrine-glow w-full py-4 px-5 rounded-2xl font-display font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer">
+          <span class="idle-sheen"></span>
+          <i data-lucide="lock" class="w-5 h-5 relative z-10"></i>
+          <span class="relative z-10">Ir para o pagamento seguro</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 relative z-10"></i>
+        </a>
+
+        <ul class="mt-5 space-y-2 text-[11px] text-slate-500">
+          <li class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>Você será levado à página de pagamento da Cakto.</li>
+          <li class="flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-vitrine-pink shrink-0"></i>Acesso imediato após a confirmação do pagamento.</li>
+          <li class="flex items-center gap-2"><i data-lucide="badge-check" class="w-4 h-4 text-vitrine-purple shrink-0"></i>Garantia de 7 dias.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCRIPTS: ÍCONES, BRILHO DOS BOTÕES, FAQ E CHECKOUT
+       ======================================================================== -->
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var icons = function () { if (window.lucide) { window.lucide.createIcons(); } };
+      icons();
+      document.addEventListener('DOMContentLoaded', icons);
+      window.addEventListener('load', icons);
+
+      /* ---- Brilho dos botões (hover + toque) ---- */
+      document.querySelectorAll('.btn-vitrine-glow, .btn-secondary-glow').forEach(function (btn) {
+        btn.addEventListener('pointermove', function (e) {
+          var r = btn.getBoundingClientRect();
+          btn.style.setProperty('--x', (e.clientX - r.left) + 'px');
+          btn.style.setProperty('--y', (e.clientY - r.top) + 'px');
+        });
+        btn.addEventListener('pointerdown', function (e) {
+          var r = btn.getBoundingClientRect();
+          var size = Math.max(r.width, r.height);
+          var ripple = document.createElement('span');
+          ripple.className = 'glow-ripple-burst';
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - r.left - size / 2) + 'px';
+          ripple.style.top = (e.clientY - r.top - size / 2) + 'px';
+          btn.appendChild(ripple);
+          btn.classList.add('is-glowing');
+          setTimeout(function () { ripple.remove(); btn.classList.remove('is-glowing'); }, 700);
+        });
+      });
+
+      /* ---- FAQ (acordeão) ---- */
+      document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.closest('.faq-item');
+          var open = item.classList.contains('active');
+          document.querySelectorAll('.faq-item.active').forEach(function (i) { i.classList.remove('active'); });
+          if (!open) { item.classList.add('active'); }
+        });
+      });
+
+      /* ---- Checkout: links de pagamento da Cakto ---- */
+      var PLANS = {
+        'essencial': {
+          badge: 'Plano Essencial • Guia em PDF',
+          title: 'Guia Definitivo do Instagram para Lojas Locais',
+          price: 'R$ 47,00',
+          url: 'https://pay.cakto.com.br/4yLuaHu'
+        },
+        'loja-lotada': {
+          badge: 'Plano Loja Lotada • Combo Completo',
+          title: 'E-book + Masterclass Reels + Kit Google Meu Negócio',
+          price: 'R$ 117,00',
+          url: 'https://pay.cakto.com.br/meryrtg'
+        }
+      };
+      var current = 'loja-lotada';
+      var modal = $('checkoutModal');
+
+      function setPlan(key) {
+        current = key;
+        var p = PLANS[key];
+        $('checkoutPlanBadge').textContent = p.badge;
+        $('checkoutPlanTitle').textContent = p.title;
+        $('checkoutPlanPrice').textContent = p.price;
+        $('checkoutPayLink').href = p.url;
+        var on = 'border-vitrine-pink bg-pink-50 ring-2 ring-pink-200';
+        var off = 'border-vitrine-border bg-white';
+        $('selectPlanEssencialBtn').className = 'p-3 rounded-2xl border text-left transition-all cursor-pointer ' + (key === 'essencial' ? on : off);
+        $('selectPlanLojaLotadaBtn').className = 'p-3 rounded-2xl border text-left transition-all cursor-pointer ' + (key === 'loja-lotada' ? on : off);
+      }
+      function openModal(plan) {
+        setPlan(PLANS[plan] ? plan : current);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        icons();
+      }
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-checkout]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); openModal(b.getAttribute('data-plan')); });
+      });
+      $('closeCheckoutModal').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) { closeModal(); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); } });
+      $('selectPlanEssencialBtn').addEventListener('click', function () { setPlan('essencial'); });
+      $('selectPlanLojaLotadaBtn').addEventListener('click', function () { setPlan('loja-lotada'); });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   VITRINE DIGITAL — FOLHA DE ESTILOS (styles.css)
+   Identidade Visual: Tema Claro, Alto Contraste e Botões com Brilho Interativo
+   ========================================================================== */
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-soft: #F7F5FB;
+  --bg-card: #FFFFFF;
+  --brand-dark: #261C47;
+  --brand-purple: #4B3686;
+  --brand-pink: #EB4678;
+  --brand-pink-hover: #D63566;
+  --brand-pink-glow: rgba(235, 70, 120, 0.55);
+  --brand-gold: #F7C331;
+  --text-main: #1E1833;
+  --text-muted: #5C5573;
+  --border-light: #E6E1F2;
+  --success: #16A34A;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 12px 32px rgba(38, 28, 71, 0.06);
+  --shadow-hover: 0 18px 40px rgba(38, 28, 71, 0.12);
+}
+
+/* Reset e Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   BOTÕES COM EFEITO DE BRILHO AO TOCAR / PASSAR O MOUSE (.btn-glow)
+   ========================================================================== */
+
+.btn-glow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--brand-pink) 0%, #FF5E8E 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 10px 26px rgba(235, 70, 120, 0.35), 0 0 0 0 rgba(235, 70, 120, 0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease;
+}
+
+/* Halo luminoso interno que acompanha o toque/cursor (--x, --y via
